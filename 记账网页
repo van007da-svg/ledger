@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="个人记账">
+<title>个人记账</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f8;color:#1c2733;padding-bottom:92px}
+header{background:linear-gradient(135deg,#1f4e79,#2e75b6);color:#fff;padding:18px 16px 20px}
+.monthbar{display:flex;align-items:center;justify-content:space-between}
+.monthbar button{background:rgba(255,255,255,.18);border:0;color:#fff;width:36px;height:36px;border-radius:50%;font-size:18px}
+.month{font-size:17px;font-weight:600}
+.balance{font-size:38px;font-weight:700;margin:14px 0 2px}
+.sub{opacity:.85;font-size:13px}
+.row3{display:flex;gap:10px;margin-top:16px}
+.card{flex:1;background:rgba(255,255,255,.14);border-radius:12px;padding:10px 12px}
+.card .k{font-size:12px;opacity:.85}.card .v{font-size:17px;font-weight:600;margin-top:3px}
+main{padding:14px 14px 0;max-width:640px;margin:0 auto}
+.panel{background:#fff;border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.panel h3{margin:0 0 10px;font-size:15px}
+.bar{height:10px;background:#e8edf2;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:#2e75b6;border-radius:6px}
+.mut{color:#7a8794;font-size:13px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools button,.tools label{flex:1;text-align:center;background:#eef3f8;border:0;border-radius:10px;padding:10px 4px;font-size:13px;color:#1f4e79;cursor:pointer}
+.search{display:flex;gap:8px;margin-bottom:12px}
+.search input{flex:1;border:1px solid #dde4ea;border-radius:10px;padding:10px 12px;font-size:15px}
+.search select{border:1px solid #dde4ea;border-radius:10px;padding:0 8px;font-size:14px;background:#fff}
+.day{font-size:13px;color:#7a8794;margin:14px 2px 6px}
+.item{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,.04);cursor:pointer}
+.item .t{font-weight:600}.item .d{font-size:12px;color:#7a8794;margin-top:2px}
+.amt{font-weight:700;font-size:16px}.out{color:#c0392b}.in{color:#1e8449}
+.catrow{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px}
+.catrow .n{width:64px}.catrow .bar{flex:1}.catrow .a{width:92px;text-align:right}
+#addBtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));background:#1f4e79;color:#fff;border:0;border-radius:28px;padding:15px 44px;font-size:17px;font-weight:600;box-shadow:0 6px 18px rgba(31,78,121,.4);z-index:5}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:10}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:none;z-index:11;max-width:640px;margin:0 auto;max-height:92vh;overflow:auto}
+.sheet h3{margin:0 0 14px}
+.seg{display:flex;background:#eef3f8;border-radius:10px;padding:3px;margin-bottom:14px}
+.seg button{flex:1;border:0;background:transparent;padding:10px;border-radius:8px;font-size:15px}
+.seg button.on{background:#fff;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+label.f{display:block;font-size:13px;color:#7a8794;margin:12px 0 5px}
+input.f,select.f{width:100%;border:1px solid #dde4ea;border-radius:10px;padding:12px;font-size:16px;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #dde4ea;background:#fff;border-radius:18px;padding:8px 14px;font-size:14px}
+.chip.on{background:#1f4e79;color:#fff;border-color:#1f4e79}
+.actions{display:flex;gap:10px;margin-top:20px}
+.actions button{flex:1;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:600}
+.save{background:#1f4e79;color:#fff}.cancel{background:#eef3f8;color:#1c2733}.del{background:#fdecea;color:#c0392b}
+.empty{text-align:center;color:#7a8794;padding:36px 0}
+</style></head><body>
+<header>
+ <div class="monthbar"><button onclick="moveMonth(-1)">‹</button><div class="month" id="monthLabel"></div><button onclick="moveMonth(1)">›</button></div>
+ <div class="sub" style="margin-top:12px">本月结余</div>
+ <div class="balance" id="balance">¥0.00</div>
+ <div class="row3">
+  <div class="card"><div class="k">收入</div><div class="v" id="sumIn">¥0</div></div>
+  <div class="card"><div class="k">支出</div><div class="v" id="sumOut">¥0</div></div>
+  <div class="card"><div class="k">预算剩余</div><div class="v" id="budgetLeft">未设置</div></div>
+ </div>
+</header>
+<main>
+ <div class="panel" id="storageWarn" style="display:none;background:#fff3cd;color:#7a5a00"></div>
+ <div class="panel" id="budgetPanel"></div>
+ <div class="search"><input id="q" placeholder="搜索备注或分类" oninput="render()">
+ <select id="filter" onchange="render()"><option value="">全部</option><option value="支出">支出</option><option value="收入">收入</option></select></div>
+ <div id="list"></div>
+ <div class="panel"><h3>本月支出分类</h3><div id="cats"></div></div>
+ <div class="panel"><h3>备份与导出</h3>
+  <div class="tools">
+   <button onclick="exportJSON()">导出备份</button>
+   <label>导入备份<input type="file" accept=".json,application/json" style="display:none" onchange="importJSON(this)"></label>
+   <button onclick="exportCSV()">导出本月CSV</button>
+  </div>
+  <p class="mut">数据只存在这台设备的浏览器里。换手机或清理浏览器数据前，请先导出备份。</p>
+ </div>
+</main>
+<button id="addBtn" onclick="openSheet()">＋ 记一笔</button>
+<div class="mask" id="mask" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet">
+ <h3 id="sheetTitle">记一笔</h3>
+ <div class="seg"><button id="segOut" onclick="setType('支出')">支出</button><button id="segIn" onclick="setType('收入')">收入</button></div>
+ <label class="f">金额（元）</label><input class="f" id="fAmt" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00">
+ <label class="f">分类</label><div class="chips" id="fCats"></div>
+ <label class="f">账户</label><div class="chips" id="fAccs"></div>
+ <label class="f">日期</label><input class="f" id="fDate" type="date">
+ <label class="f">备注</label><input class="f" id="fNote" placeholder="可不填">
+ <div class="actions"><button class="cancel" onclick="closeSheet()">取消</button>
+ <button class="del" id="delBtn" onclick="delItem()" style="display:none">删除</button>
+ <button class="save" onclick="saveItem()">保存</button></div>
+</div>
+<script>
+var KEY='personal-ledger-v1';
+var OUT=['餐饮','交通','购物','住房','医疗','教育','人情往来','其他支出'];
+var INC=['工资','奖金','报销','其他收入'];
+var ACC=['微信','支付宝','银行卡','现金','信用卡'];
+var data=load(); var cur=new Date(); cur.setDate(1);
+var editId=null, fType='支出', fCat=OUT[0], fAcc=ACC[0];
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.items)return d;}catch(e){}return{items:[],budget:0};}
+function storageOK(){try{localStorage.setItem(KEY+'-test','1');localStorage.removeItem(KEY+'-test');return true;}catch(e){return false;}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(data));return true;}catch(e){alert('这台设备当前打开方式存不了账目，先不要记真账。请用浏览器打开本文件并添加到主屏幕后，再记一笔测试、关掉重开确认还在。');return false;}}
+function fmt(n){return '¥'+Number(n).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function mk(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function moveMonth(n){cur.setMonth(cur.getMonth()+n);render();}
+function monthItems(){var m=mk(cur);return data.items.filter(function(x){return x.date.slice(0,7)===m;});}
+function render(){
+ var w=document.getElementById('storageWarn');
+ if(!storageOK()){w.style.display='block';w.innerHTML='<b>先别记真账：</b>当前打开方式存不了数据。请用 Safari/Chrome 打开本文件、添加到主屏幕，再记一笔测试，关掉重开确认还在。';}
+ else if(data.items.length&&!data.lastBackup){w.style.display='block';w.innerHTML='还没导出过备份。账目只存在这台设备里，建议现在到下方「导出备份」存一份。';}
+ else if(data.items.length&&data.lastBackup&&(Date.now()-new Date(data.lastBackup))/86400000>30){w.style.display='block';w.innerHTML='上次备份是 '+data.lastBackup+'，已超过30天，建议再导出一份备份。';}
+ else w.style.display='none';
+ document.getElementById('monthLabel').textContent=cur.getFullYear()+'年'+(cur.getMonth()+1)+'月';
+ var items=monthItems();
+ var sin=0,sout=0;items.forEach(function(x){if(x.type==='收入')sin+=x.amt;else sout+=x.amt;});
+ document.getElementById('balance').textContent=fmt(sin-sout);
+ document.getElementById('sumIn').textContent=fmt(sin);
+ document.getElementById('sumOut').textContent=fmt(sout);
+ var bp=document.getElementById('budgetPanel');
+ if(data.budget>0){
+  var pct=Math.min(100,Math.round(sout/data.budget*100));
+  document.getElementById('budgetLeft').textContent=fmt(data.budget-sout);
+  bp.innerHTML='<h3>每月预算 '+fmt(data.budget)+'</h3><div class="bar"><i style="width:'+pct+'%;'+(pct>=100?'background:#c0392b':'')+'"></i></div><p class="mut">已用 '+fmt(sout)+'（'+pct+'%），剩余 '+fmt(data.budget-sout)+'　<a href="#" onclick="setBudget();return false">修改</a></p>';
+ }else{
+  document.getElementById('budgetLeft').textContent='未设置';
+  bp.innerHTML='<h3>每月预算</h3><p class="mut">还没设置预算。<a href="#" onclick="setBudget();return false">点这里设置</a></p>';
+ }
+ var q=document.getElementById('q').value.trim(), f=document.getElementById('filter').value;
+ var list=items.filter(function(x){return(!f||x.type===f)&&(!q||(x.note+x.cat).indexOf(q)>=0);})
+   .sort(function(a,b){return b.date.localeCompare(a.date)||b.id-a.id;});
+ var html='',last='';
+ if(!list.length)html='<div class="empty">这个月还没有账，点下面「记一笔」开始。</div>';
+ list.forEach(function(x){
+  if(x.date!==last){last=x.date;html+='<div class="day">'+x.date+'</div>';}
+  html+='<div class="item" onclick="openSheet('+x.id+')"><div><div class="t">'+esc(x.cat)+(x.note?' · '+esc(x.note):'')+'</div><div class="d">'+esc(x.acc)+'</div></div><div class="amt '+(x.type==='收入'?'in':'out')+'">'+(x.type==='收入'?'+':'-')+fmt(x.amt).slice(1)+'</div></div>';
+ });
+ document.getElementById('list').innerHTML=html;
+ var byCat={};items.forEach(function(x){if(x.type==='支出')byCat[x.cat]=(byCat[x.cat]||0)+x.amt;});
+ var rows=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a];});
+ document.getElementById('cats').innerHTML=rows.length?rows.map(function(c){
+  var p=sout?Math.round(byCat[c]/sout*100):0;
+  return '<div class="catrow"><div class="n">'+esc(c)+'</div><div class="bar"><i style="width:'+p+'%"></i></div><div class="a">'+fmt(byCat[c])+' '+p+'%</div></div>';
+ }).join(''):'<p class="mut">本月暂无支出。</p>';
+}
+function setBudget(){var v=prompt('每月预算（元），填0取消预算',data.budget||'');if(v===null)return;data.budget=Math.max(0,parseFloat(v)||0);persist();render();}
+function chips(el,arr,val,fn){document.getElementById(el).innerHTML=arr.map(function(c){return '<button class="chip'+(c===val?' on':'')+'" onclick="'+fn+'(\''+c+'\')">'+c+'</button>';}).join('');}
+function setType(t){fType=t;document.getElementById('segOut').className=t==='支出'?'on':'';document.getElementById('segIn').className=t==='收入'?'on':'';
+ var arr=t==='支出'?OUT:INC;if(arr.indexOf(fCat)<0)fCat=arr[0];chips('fCats',arr,fCat,'pickCat');}
+function pickCat(c){fCat=c;chips('fCats',fType==='支出'?OUT:INC,fCat,'pickCat');}
+function pickAcc(c){fAcc=c;chips('fAccs',ACC,fAcc,'pickAcc');}
+function openSheet(id){
+ editId=id||null;
+ var x=id?data.items.filter(function(i){return i.id===id;})[0]:null;
+ document.getElementById('sheetTitle').textContent=x?'修改这一笔':'记一笔';
+ document.getElementById('delBtn').style.display=x?'':'none';
+ fCat=x?x.cat:OUT[0];fAcc=x?x.acc:ACC[0];
+ setType(x?x.type:'支出');pickAcc(fAcc);
+ document.getElementById('fAmt').value=x?x.amt:'';
+ document.getElementById('fNote').value=x?x.note:'';
+ var today=new Date();var ds=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+ document.getElementById('fDate').value=x?x.date:ds;
+ document.getElementById('mask').style.display='block';document.getElementById('sheet').style.display='block';
+}
+function closeSheet(){document.getElementById('mask').style.display='none';document.getElementById('sheet').style.display='none';}
+function saveItem(){
+ var amt=parseFloat(document.getElementById('fAmt').value);
+ if(!(amt>0)){alert('请填写大于0的金额');return;}
+ var rec={id:editId||Date.now(),type:fType,amt:Math.round(amt*100)/100,cat:fCat,acc:fAcc,
+  date:document.getElementById('fDate').value,note:document.getElementById('fNote').value.trim()};
+ if(!rec.date){alert('请选择日期');return;}
+ if(editId){data.items=data.items.map(function(x){return x.id===editId?rec:x;});}else data.items.push(rec);
+ persist();closeSheet();
+ var p=rec.date.split('-');cur=new Date(+p[0],+p[1]-1,1);render();
+}
+function delItem(){if(!confirm('删除这一笔？'))return;data.items=data.items.filter(function(x){return x.id!==editId;});persist();closeSheet();render();}
+async function download(name,content,type){
+ var blob=new Blob([content],{type:type});
+ try{
+  var file=new File([blob],name,{type:type});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return;}
+ }catch(e){if(e&&e.name==='AbortError')return;}
+ var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(url);},4000);
+}
+function exportJSON(){data.lastBackup=new Date().toISOString().slice(0,10);persist();render();download('记账备份_'+mk(new Date())+'.json',JSON.stringify(data,null,2),'application/json');}
+function importJSON(input){var file=input.files[0];if(!file)return;var r=new FileReader();
+ r.onload=function(){try{var d=JSON.parse(r.result);if(!d||!Array.isArray(d.items))throw 0;
+  if(!confirm('导入将覆盖现有账目，确定？'))return;data=d;persist();render();alert('导入成功，共'+data.items.length+'笔。');
+ }catch(e){alert('文件不对，导入失败。');}};r.readAsText(file);input.value='';}
+function exportCSV(){var rows=[['日期','类型','金额','分类','账户','备注']];
+ monthItems().sort(function(a,b){return a.date.localeCompare(b.date);}).forEach(function(x){rows.push([x.date,x.type,x.amt,x.cat,x.acc,x.note]);});
+ download('记账_'+mk(cur)+'.csv','\ufeff'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(',');}).join('\n'),'text/csv');}
+render();
+</script></body></html>
