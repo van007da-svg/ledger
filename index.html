@@ -194,4 +194,17 @@ function exportCSV(){var rows=[['日期','类型','金额','分类','账户','�
  monthItems().sort(function(a,b){return a.date.localeCompare(b.date);}).forEach(function(x){rows.push([x.date,x.type,x.amt,x.cat,x.acc,x.note]);});
  download('记账_'+mk(cur)+'.csv','\ufeff'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(',');}).join('\n'),'text/csv');}
 render();
+(function(){
+ var p=new URLSearchParams(location.search);
+ if(!p.get('amt'))return;
+ openSheet();
+ var t=p.get('type')==='收入'?'收入':'支出';setType(t);
+ var cat=p.get('cat');if(cat&&(t==='支出'?OUT:INC).indexOf(cat)>=0)pickCat(cat);
+ var acc=p.get('acc');if(acc&&ACC.indexOf(acc)>=0)pickAcc(acc);
+ var amt=parseFloat(p.get('amt'));if(amt>0)document.getElementById('fAmt').value=amt;
+ var date=p.get('date');if(date&&/^\d{4}-\d{2}-\d{2}$/.test(date))document.getElementById('fDate').value=date;
+ var note=p.get('note');if(note)document.getElementById('fNote').value=note;
+ document.getElementById('sheetTitle').textContent='确认这一笔，点保存记上';
+ try{history.replaceState(null,'',location.pathname);}catch(e){}
+})();
 </script></body></html>
